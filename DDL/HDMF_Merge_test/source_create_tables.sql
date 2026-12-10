@@ -1,4 +1,13 @@
 -- CREATE TABLE statements derived from source_help_table.txt
+
+DROP INDEX IF EXISTS idxjtsno_ticket\p\g
+DROP INDEX IF EXISTS idxtransdate_ticket\p\g
+DROP INDEX IF EXISTS x_batchnosumm\p\g
+DROP TABLE IF EXISTS mcr_acctg_trans_summ\p\g
+DROP TABLE IF EXISTS mcr_acctg_trans_ticket\p\g
+DROP TABLE IF EXISTS mcr_endorse_summary\p\g
+DROP TABLE IF EXISTS orig_borr_validation\p\g
+
 -- Page size 8192 tables
 
 CREATE TABLE mcr_acctg_trans_summ
@@ -10,8 +19,7 @@ CREATE TABLE mcr_acctg_trans_summ
     drcr       char(1)    NOT NULL,
     CONSTRAINT mcr_acctg_trans_summ_pk
         PRIMARY KEY (transno, br_code, acct_code, drcr)
-)
-WITH PAGE_SIZE = 8192\p\g
+)\p\g
 
 CREATE TABLE mcr_acctg_trans_ticket
 (
@@ -19,11 +27,10 @@ CREATE TABLE mcr_acctg_trans_ticket
     transdate   ingresdate   NOT NULL,
     jtsno       char(15)     NOT NULL,
     particulars varchar(200) NOT NULL,
-    trans_type  integer2     NOT NULL,
+    trans_type  integer2      NOT NULL,
     yn          char(1)      NOT NULL,
     CONSTRAINT mcr_acctg_trans_ticket_pk PRIMARY KEY (transno)
-)
-WITH PAGE_SIZE = 8192\p\g
+)\p\g
 
 -- Secondary indexes for mcr_acctg_trans_ticket
 CREATE INDEX idxjtsno_ticket
@@ -55,8 +62,7 @@ CREATE TABLE mcr_endorse_summary
     approve_date      ingresdate,
     endorse_type      integer1,
     CONSTRAINT mcr_endorse_summary_pk PRIMARY KEY (batch_no)
-)
-WITH PAGE_SIZE = 4096\p\g
+)\p\g
 
 CREATE INDEX x_batchnosumm
     ON mcr_endorse_summary (batch_no)\p\g
@@ -70,8 +76,7 @@ CREATE TABLE orig_borr_validation
     remarks   varchar(100),
     CONSTRAINT orig_borr_validation_pk
         PRIMARY KEY (applicno, bcd, bv_date)
-)
-WITH PAGE_SIZE = 16384\p\g
+)\p\g
 
 -- Set the physical table structures reported by HELP TABLE
 MODIFY mcr_acctg_trans_summ TO BTREE UNIQUE
