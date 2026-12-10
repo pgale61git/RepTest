@@ -11,7 +11,7 @@ CREATE TABLE mcr_acctg_trans_summ
     CONSTRAINT mcr_acctg_trans_summ_pk
         PRIMARY KEY (transno, br_code, acct_code, drcr)
 )
-WITH PAGE_SIZE = 8192;
+WITH PAGE_SIZE = 8192\p\g
 
 CREATE TABLE mcr_acctg_trans_ticket
 (
@@ -23,14 +23,14 @@ CREATE TABLE mcr_acctg_trans_ticket
     yn          char(1)      NOT NULL,
     CONSTRAINT mcr_acctg_trans_ticket_pk PRIMARY KEY (transno)
 )
-WITH PAGE_SIZE = 8192;
+WITH PAGE_SIZE = 8192\p\g
 
 -- Secondary indexes for mcr_acctg_trans_ticket
 CREATE INDEX idxjtsno_ticket
-    ON mcr_acctg_trans_ticket (jtsno);
+    ON mcr_acctg_trans_ticket (jtsno)\p\g
 
 CREATE INDEX idxtransdate_ticket
-    ON mcr_acctg_trans_ticket (transdate);
+    ON mcr_acctg_trans_ticket (transdate)\p\g
 
 -- CREATE TABLE statements from the second source section
 -- Page size 4096 table
@@ -56,10 +56,10 @@ CREATE TABLE mcr_endorse_summary
     endorse_type      integer1,
     CONSTRAINT mcr_endorse_summary_pk PRIMARY KEY (batch_no)
 )
-WITH PAGE_SIZE = 4096;
+WITH PAGE_SIZE = 4096\p\g
 
 CREATE INDEX x_batchnosumm
-    ON mcr_endorse_summary (batch_no);
+    ON mcr_endorse_summary (batch_no)\p\g
 
 CREATE TABLE orig_borr_validation
 (
@@ -71,17 +71,17 @@ CREATE TABLE orig_borr_validation
     CONSTRAINT orig_borr_validation_pk
         PRIMARY KEY (applicno, bcd, bv_date)
 )
-WITH PAGE_SIZE = 16384;
+WITH PAGE_SIZE = 16384\p\g
 
 -- Set the physical table structures reported by HELP TABLE
 MODIFY mcr_acctg_trans_summ TO BTREE UNIQUE
-    ON transno, br_code, acct_code, drcr;
+    ON transno, br_code, acct_code, drcr\p\g
 
 MODIFY mcr_acctg_trans_ticket TO BTREE UNIQUE
-    ON transno;
+    ON transno\p\g
 
 MODIFY mcr_endorse_summary TO BTREE UNIQUE
-    ON batch_no;
+    ON batch_no\p\g
 
 MODIFY orig_borr_validation TO BTREE UNIQUE
-    ON applicno, bcd, bv_date;
+    ON applicno, bcd, bv_date\p\g

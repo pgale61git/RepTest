@@ -10,7 +10,7 @@ CREATE TABLE mcr_acctg_trans_summ
     CONSTRAINT mcr_acctg_trans_summ_pk
         PRIMARY KEY (transno, br_code, acct_code, drcr)
 )
-WITH PAGE_SIZE = 8192;
+WITH PAGE_SIZE = 8192\p\g
 
 CREATE TABLE mcr_acctg_trans_ticket
 (
@@ -22,13 +22,13 @@ CREATE TABLE mcr_acctg_trans_ticket
     yn          char(1)      NOT NULL,
     CONSTRAINT mcr_acctg_trans_ticket_pk PRIMARY KEY (transno)
 )
-WITH PAGE_SIZE = 8192;
+WITH PAGE_SIZE = 8192\p\g
 
 CREATE INDEX idxjtsno_ticket
-    ON mcr_acctg_trans_ticket (jtsno);
+    ON mcr_acctg_trans_ticket (jtsno)\p\g
 
 CREATE INDEX idxtransdate_ticket
-    ON mcr_acctg_trans_ticket (transdate);
+    ON mcr_acctg_trans_ticket (transdate)\p\g
 
 CREATE TABLE mcrandorig
 (
@@ -44,17 +44,17 @@ CREATE TABLE mcrandorig
     CONSTRAINT mcrandorig_pk
         PRIMARY KEY (batch_no, applicno, bcd, bv_date)
 )
-WITH PAGE_SIZE = 4096;
+WITH PAGE_SIZE = 4096\p\g
 
 CREATE INDEX x_batchnosumm2
-    ON mcrandorig (batch_no);
+    ON mcrandorig (batch_no)\p\g
 
 -- Set the physical table structures reported by HELP TABLE
 MODIFY mcr_acctg_trans_summ TO BTREE UNIQUE
-    ON transno, br_code, acct_code, drcr;
+    ON transno, br_code, acct_code, drcr\p\g
 
 MODIFY mcr_acctg_trans_ticket TO BTREE UNIQUE
-    ON transno;
+    ON transno\p\g
 
 MODIFY mcrandorig TO BTREE UNIQUE
-    ON batch_no, applicno, bcd, bv_date;
+    ON batch_no, applicno, bcd, bv_date\p\g
